@@ -1,0 +1,11 @@
+# Powerlift Philippines - block files that visitors must never download
+Options -Indexes
+
+<FilesMatch "(?i)(\.(md|sql|log|bak|old|zip)$|^(lib|config)\.php$|^\.)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule (^|/)(data|\.git|\.claude)(/|$) - [F]
+</IfModule>
